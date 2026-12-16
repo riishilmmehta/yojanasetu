@@ -6,9 +6,10 @@ NOTE: Sample data for demo/testing only. Replace with verified figures
 from official sources before this becomes the real submission.
 """
 
+import os
 import sqlite3
 
-DB_PATH = "schemes.db"
+DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "schemes.db")
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS schemes (
@@ -65,8 +66,10 @@ SAMPLE_SCHEMES = [
 ]
 
 
-def main():
-    conn = sqlite3.connect(DB_PATH)
+def build(conn):
+    """Create the schema and seed data on an already-open connection.
+    Used both by main() (standalone CLI run) and by matching_engine's
+    self-healing get_conn() (automatic, from any page)."""
     cur = conn.cursor()
     cur.execute(SCHEMA)
     cur.execute("DELETE FROM schemes")
@@ -78,6 +81,11 @@ def main():
         SAMPLE_SCHEMES,
     )
     conn.commit()
+
+
+def main():
+    conn = sqlite3.connect(DB_PATH)
+    build(conn)
     conn.close()
     print(f"Loaded {len(SAMPLE_SCHEMES)} sample schemes into {DB_PATH}")
 
