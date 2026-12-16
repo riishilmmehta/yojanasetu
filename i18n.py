@@ -1,18 +1,25 @@
 """
 i18n.py
-Static UI string translations for English / Hindi / Gujarati.
+Static UI string translations.
 
-Scope note: this translates the app's own interface text. Scheme
+Languages: English, Hindi, Gujarati, Marathi, Bengali, Tamil, Telugu,
+Punjabi, Urdu.
+
+Scope note: this translates the app's own interface text only. Scheme
 content (names, benefits, documents) stays in English in this demo —
-translating ~100+ real scheme records is a data task for later, best
-done once with an offline tool (e.g. Argos Translate) and cached in
-the database, not done live at request time.
+translating ~100+ real scheme records into 9 languages is a data task
+for later, best done once with an offline tool (e.g. Argos Translate)
+and cached in the database, not done live at request time.
+
+Translation note: these UI strings were machine-assisted and cover
+common, everyday phrasing. Before a real public launch, have a native
+speaker of each language review them.
 """
 
 STRINGS = {
     "en": {
         "app_title": "🎓 YojanaSetu",
-        "tagline": "Find Gujarat government schemes and scholarships you're eligible for.",
+        "tagline": "Find government schemes and scholarships you're eligible for.",
         "income_label": "Annual family income (INR)",
         "marks_label": "Last qualifying exam marks (%)",
         "category_label": "Category",
@@ -30,7 +37,7 @@ STRINGS = {
     },
     "hi": {
         "app_title": "🎓 योजनासेतु",
-        "tagline": "गुजरात सरकार की उन योजनाओं और छात्रवृत्तियों को खोजें जिनके आप पात्र हैं।",
+        "tagline": "उन सरकारी योजनाओं और छात्रवृत्तियों को खोजें जिनके आप पात्र हैं।",
         "income_label": "वार्षिक पारिवारिक आय (रुपये)",
         "marks_label": "पिछली परीक्षा के अंक (%)",
         "category_label": "श्रेणी",
@@ -48,7 +55,7 @@ STRINGS = {
     },
     "gu": {
         "app_title": "🎓 યોજનાસેતુ",
-        "tagline": "ગુજરાત સરકારની તે યોજનાઓ અને શિષ્યવૃત્તિઓ શોધો જેના માટે તમે પાત્ર છો.",
+        "tagline": "તે સરકારી યોજનાઓ અને શિષ્યવૃત્તિઓ શોધો જેના માટે તમે પાત્ર છો.",
         "income_label": "વાર્ષિક કુટુંબ આવક (રૂપિયા)",
         "marks_label": "છેલ્લી પરીક્ષાના ગુણ (%)",
         "category_label": "શ્રેણી",
@@ -63,6 +70,114 @@ STRINGS = {
         "search_label": "અથવા સરળ ભાષામાં શોધો (ઉદાહરણ: 'ઓછી આવક ધરાવતી વિદ્યાર્થીની માટે શિષ્યવૃત્તિ')",
         "search_button": "સ્માર્ટ શોધ",
         "search_results": "શોધ પરિણામો",
+    },
+    "mr": {
+        "app_title": "🎓 योजनासेतू",
+        "tagline": "ज्या सरकारी योजना आणि शिष्यवृत्तीसाठी तुम्ही पात्र आहात त्या शोधा.",
+        "income_label": "वार्षिक कौटुंबिक उत्पन्न (रुपये)",
+        "marks_label": "शेवटच्या परीक्षेतील गुण (%)",
+        "category_label": "प्रवर्ग",
+        "level_label": "सध्याची/लक्ष्यित शिक्षण पातळी",
+        "submit": "योजना शोधा",
+        "eligible_header": "✅ पात्र योजना",
+        "ineligible_header": "❌ अपात्र — कारण पाहण्यासाठी क्लिक करा",
+        "no_results": "या तपशीलांसाठी कोणतीही योजना आढळली नाही.",
+        "benefits": "लाभ",
+        "documents": "आवश्यक कागदपत्रे",
+        "link": "अधिकृत दुवा",
+        "search_label": "किंवा सोप्या भाषेत शोधा (उदा. 'कमी उत्पन्न असलेल्या मुलीसाठी शिष्यवृत्ती')",
+        "search_button": "स्मार्ट शोध",
+        "search_results": "शोध परिणाम",
+    },
+    "bn": {
+        "app_title": "🎓 যোজনাসেতু",
+        "tagline": "যেসব সরকারি প্রকল্প ও বৃত্তির জন্য আপনি যোগ্য তা খুঁজুন।",
+        "income_label": "বার্ষিক পারিবারিক আয় (টাকা)",
+        "marks_label": "সর্বশেষ পরীক্ষার নম্বর (%)",
+        "category_label": "বিভাগ",
+        "level_label": "বর্তমান/লক্ষ্য শিক্ষা স্তর",
+        "submit": "যোজনা খুঁজুন",
+        "eligible_header": "✅ যোগ্য যোজনা",
+        "ineligible_header": "❌ অযোগ্য — কারণ দেখতে ক্লিক করুন",
+        "no_results": "এই বিবরণের জন্য কোনো যোজনা পাওয়া যায়নি।",
+        "benefits": "সুবিধা",
+        "documents": "প্রয়োজনীয় নথি",
+        "link": "সরকারি লিঙ্ক",
+        "search_label": "অথবা সহজ ভাষায় খুঁজুন (যেমন: 'কম আয়ের ছাত্রীর জন্য বৃত্তি')",
+        "search_button": "স্মার্ট সার্চ",
+        "search_results": "অনুসন্ধানের ফলাফল",
+    },
+    "ta": {
+        "app_title": "🎓 யோஜனாசேது",
+        "tagline": "நீங்கள் தகுதியுள்ள அரசு திட்டங்கள் மற்றும் உதவித்தொகைகளைக் கண்டறியவும்.",
+        "income_label": "ஆண்டு குடும்ப வருமானம் (ரூபாய்)",
+        "marks_label": "கடைசி தேர்வு மதிப்பெண்கள் (%)",
+        "category_label": "பிரிவு",
+        "level_label": "தற்போதைய/இலக்கு கல்வி நிலை",
+        "submit": "திட்டங்களைத் தேடு",
+        "eligible_header": "✅ தகுதியான திட்டங்கள்",
+        "ineligible_header": "❌ தகுதியற்றவை — காரணத்தை பார்க்க கிளிக் செய்யவும்",
+        "no_results": "இந்த விவரங்களுக்கு பொருந்தும் திட்டம் இல்லை.",
+        "benefits": "நன்மைகள்",
+        "documents": "தேவையான ஆவணங்கள்",
+        "link": "அதிகாரப்பூர்வ இணைப்பு",
+        "search_label": "அல்லது எளிய மொழியில் தேடுங்கள் (எ.கா. 'குறைந்த வருமானம் கொண்ட மாணவிக்கான உதவித்தொகை')",
+        "search_button": "ஸ்மார்ட் தேடல்",
+        "search_results": "தேடல் முடிவுகள்",
+    },
+    "te": {
+        "app_title": "🎓 యోజనాసేతు",
+        "tagline": "మీరు అర్హత కలిగిన ప్రభుత్వ పథకాలు మరియు స్కాలర్‌షిప్‌లను కనుగొనండి.",
+        "income_label": "వార్షిక కుటుంబ ఆదాయం (రూపాయలు)",
+        "marks_label": "చివరి పరీక్ష మార్కులు (%)",
+        "category_label": "వర్గం",
+        "level_label": "ప్రస్తుత/లక్ష్య విద్యా స్థాయి",
+        "submit": "పథకాలను కనుగొనండి",
+        "eligible_header": "✅ అర్హత ఉన్న పథకాలు",
+        "ineligible_header": "❌ అనర్హులు — కారణం చూడటానికి క్లిక్ చేయండి",
+        "no_results": "ఈ వివరాలకు సరిపోలే పథకం కనుగొనబడలేదు.",
+        "benefits": "ప్రయోజనాలు",
+        "documents": "అవసరమైన పత్రాలు",
+        "link": "అధికారిక లింక్",
+        "search_label": "లేదా సాధారణ భాషలో శోధించండి (ఉదా: 'తక్కువ ఆదాయం ఉన్న విద్యార్థిని కోసం స్కాలర్‌షిప్')",
+        "search_button": "స్మార్ట్ శోధన",
+        "search_results": "శోధన ఫలితాలు",
+    },
+    "pa": {
+        "app_title": "🎓 ਯੋਜਨਾਸੇਤੂ",
+        "tagline": "ਉਹ ਸਰਕਾਰੀ ਸਕੀਮਾਂ ਅਤੇ ਵਜੀਫੇ ਲੱਭੋ ਜਿਨ੍ਹਾਂ ਲਈ ਤੁਸੀਂ ਯੋਗ ਹੋ।",
+        "income_label": "ਸਾਲਾਨਾ ਪਰਿਵਾਰਕ ਆਮਦਨ (ਰੁਪਏ)",
+        "marks_label": "ਪਿਛਲੀ ਪ੍ਰੀਖਿਆ ਦੇ ਅੰਕ (%)",
+        "category_label": "ਸ਼੍ਰੇਣੀ",
+        "level_label": "ਮੌਜੂਦਾ/ਟੀਚਾ ਸਿੱਖਿਆ ਪੱਧਰ",
+        "submit": "ਸਕੀਮਾਂ ਲੱਭੋ",
+        "eligible_header": "✅ ਯੋਗ ਸਕੀਮਾਂ",
+        "ineligible_header": "❌ ਅਯੋਗ — ਕਾਰਨ ਵੇਖਣ ਲਈ ਕਲਿੱਕ ਕਰੋ",
+        "no_results": "ਇਹਨਾਂ ਵੇਰਵਿਆਂ ਲਈ ਕੋਈ ਸਕੀਮ ਨਹੀਂ ਮਿਲੀ।",
+        "benefits": "ਲਾਭ",
+        "documents": "ਲੋੜੀਂਦੇ ਦਸਤਾਵੇਜ਼",
+        "link": "ਅਧਿਕਾਰਤ ਲਿੰਕ",
+        "search_label": "ਜਾਂ ਸਧਾਰਨ ਭਾਸ਼ਾ ਵਿੱਚ ਖੋਜੋ (ਜਿਵੇਂ 'ਘੱਟ ਆਮਦਨ ਵਾਲੀ ਵਿਦਿਆਰਥਣ ਲਈ ਵਜੀਫਾ')",
+        "search_button": "ਸਮਾਰਟ ਖੋਜ",
+        "search_results": "ਖੋਜ ਨਤੀਜੇ",
+    },
+    "ur": {
+        "app_title": "🎓 یوجنا سیتو",
+        "tagline": "وہ سرکاری اسکیمیں اور وظائف تلاش کریں جن کے آپ اہل ہیں۔",
+        "income_label": "سالانہ خاندانی آمدنی (روپے)",
+        "marks_label": "آخری امتحان کے نمبر (%)",
+        "category_label": "زمرہ",
+        "level_label": "موجودہ/مطلوبہ تعلیمی سطح",
+        "submit": "اسکیمیں تلاش کریں",
+        "eligible_header": "✅ اہل اسکیمیں",
+        "ineligible_header": "❌ نااہل — وجہ دیکھنے کے لیے کلک کریں",
+        "no_results": "ان تفصیلات کے لیے کوئی اسکیم نہیں ملی۔",
+        "benefits": "فوائد",
+        "documents": "درکار دستاویزات",
+        "link": "سرکاری لنک",
+        "search_label": "یا سادہ زبان میں تلاش کریں (مثلاً 'کم آمدنی والی طالبہ کے لیے وظیفہ')",
+        "search_button": "سمارٹ تلاش",
+        "search_results": "تلاش کے نتائج",
     },
 }
 
