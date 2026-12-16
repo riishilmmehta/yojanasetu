@@ -8,13 +8,14 @@ import streamlit as st
 import pandas as pd
 from matching_engine import (
     get_all_schemes, add_scheme, update_scheme, delete_scheme, check_link_liveness,
+    get_announcements, add_announcement, delete_announcement,
 )
 
 st.set_page_config(page_title="Admin Dashboard - YojanaSetu", page_icon="🛠️", layout="wide")
 st.title("🛠️ Admin Dashboard")
 
-tab_view, tab_add, tab_edit, tab_links = st.tabs(
-    ["📋 All Schemes", "➕ Add Scheme", "✏️ Edit / Delete", "🔗 Link Liveness Check"]
+tab_view, tab_add, tab_edit, tab_links, tab_news = st.tabs(
+    ["📋 All Schemes", "➕ Add Scheme", "✏️ Edit / Delete", "🔗 Link Liveness Check", "📰 News Ticker"]
 )
 
 # ---------- View ----------
@@ -103,3 +104,30 @@ with tab_links:
             st.warning(f"{len(dead)} link(s) may need attention.")
         else:
             st.success("All links are live.")
+
+# ---------- News ticker (announcements) ----------
+with tab_news:
+    st.write("These messages scroll across the top of the student-facing page, like a news channel headline bar.")
+
+    with st.form("add_announcement_form", clear_on_submit=True):
+        new_text = st.text_input("New announcement (e.g. 'MYSY applications open till March 31')")
+        if st.form_submit_button("Add to ticker"):
+            if new_text.strip():
+                add_announcement(new_text.strip())
+                st.success("Added.")
+            else:
+                st.error("Enter some text first.")
+
+    st.divider()
+    st.write("**Current ticker items:**")
+    items = get_announcements()
+    if not items:
+        st.info("No announcements yet — the ticker won't show until you add one.")
+    for item in items:
+        col1, col2 = st.columns([5, 1])
+        with col1:
+            st.write(f"📰 {item['text']}")
+        with col2:
+            if st.button("🗑️ Remove", key=f"del_ann_{item['id']}"):
+                delete_announcement(item["id"])
+                st.warning("Removed. Refresh to update the list.")
