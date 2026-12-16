@@ -4,12 +4,15 @@ Eligibility filtering, matching score, TF-IDF based NLP smart search,
 link liveness checking, and simple CRUD helpers for the admin dashboard.
 """
 
+import os
 import sqlite3
 import requests
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-DB_PATH = "schemes.db"
+# Absolute path next to this file, so it resolves the same way no matter
+# which page/script is the current entry point or what the cwd is.
+DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "schemes.db")
 
 
 # ---------- basic data access ----------
@@ -17,7 +20,20 @@ DB_PATH = "schemes.db"
 def get_conn():
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
+    _ensure_schema(conn)
     return conn
+
+
+def _ensure_schema(conn):
+    """Self-healing: build the schema + seed data if the schemes table
+    doesn't exist yet. Runs on every connection, from any page, so no
+    single 'entry point' script has to run first."""
+    row = conn.execute(
+        "SELECT name FROM sqlite_master WHERE type='table' AND name='schemes'"
+    ).fetchone()
+    if row is None:
+        import init_db
+        init_db.build(conn)
 
 
 def get_all_schemes():
