@@ -28,12 +28,41 @@ def _ensure_schema(conn):
     """Self-healing: build the schema + seed data if the schemes table
     doesn't exist yet. Runs on every connection, from any page, so no
     single 'entry point' script has to run first."""
+    import init_db
     row = conn.execute(
         "SELECT name FROM sqlite_master WHERE type='table' AND name='schemes'"
     ).fetchone()
     if row is None:
-        import init_db
         init_db.build(conn)
+    else:
+        # schemes exists; still make sure announcements exists too,
+        # without touching schemes (so admin edits are never reset).
+        init_db.ensure_announcements(conn)
+
+
+# ---------- announcements (news ticker) ----------
+
+def get_announcements():
+    conn = get_conn()
+    rows = [dict(r) for r in conn.execute(
+        "SELECT * FROM announcements ORDER BY created_at DESC"
+    ).fetchall()]
+    conn.close()
+    return rows
+
+
+def add_announcement(text):
+    conn = get_conn()
+    conn.execute("INSERT INTO announcements (text) VALUES (?)", (text,))
+    conn.commit()
+    conn.close()
+
+
+def delete_announcement(announcement_id):
+    conn = get_conn()
+    conn.execute("DELETE FROM announcements WHERE id=?", (announcement_id,))
+    conn.commit()
+    conn.close()
 
 
 def get_all_schemes():
