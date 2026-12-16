@@ -26,6 +26,21 @@ CREATE TABLE IF NOT EXISTS schemes (
 );
 """
 
+ANNOUNCEMENTS_SCHEMA = """
+CREATE TABLE IF NOT EXISTS announcements (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    text TEXT NOT NULL,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+"""
+
+SAMPLE_ANNOUNCEMENTS = [
+    "🆕 MYSY applications for this academic year are now open — apply before the deadline.",
+    "📢 NMMS exam dates announced — check the official site for your district's schedule.",
+    "🎓 New scholarship added: Diploma Engineering Scholarship Scheme — check eligibility above.",
+    "⚠️ Reminder: keep your income and caste certificates updated before applying.",
+]
+
 SAMPLE_SCHEMES = [
     ("Mukhyamantri Yuva Swavalamban Yojana (MYSY)", "All", "UG", 600000, 80.0,
      "Tuition fee reimbursement, hostel/exam fee support for meritorious students",
@@ -80,6 +95,29 @@ def build(conn):
            VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
         SAMPLE_SCHEMES,
     )
+
+    cur.execute(ANNOUNCEMENTS_SCHEMA)
+    cur.execute("SELECT COUNT(*) FROM announcements")
+    if cur.fetchone()[0] == 0:
+        cur.executemany(
+            "INSERT INTO announcements (text) VALUES (?)",
+            [(a,) for a in SAMPLE_ANNOUNCEMENTS],
+        )
+    conn.commit()
+
+
+def ensure_announcements(conn):
+    """Create + seed the announcements table only if missing — does NOT
+    touch the schemes table, so it's safe to call on every connection
+    without wiping admin edits to schemes."""
+    cur = conn.cursor()
+    cur.execute(ANNOUNCEMENTS_SCHEMA)
+    cur.execute("SELECT COUNT(*) FROM announcements")
+    if cur.fetchone()[0] == 0:
+        cur.executemany(
+            "INSERT INTO announcements (text) VALUES (?)",
+            [(a,) for a in SAMPLE_ANNOUNCEMENTS],
+        )
     conn.commit()
 
 
