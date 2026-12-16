@@ -10,9 +10,16 @@ Run:
     streamlit run app.py
 """
 
+import os
 import streamlit as st
 from matching_engine import recommend_schemes, smart_search
 from i18n import t
+
+# Auto-build the database on first run (e.g. a fresh Streamlit Cloud deploy
+# where schemes.db doesn't exist yet in the checked-out repo).
+if not os.path.exists("schemes.db"):
+    import init_db
+    init_db.main()
 
 st.set_page_config(page_title="YojanaSetu", page_icon="🎓", layout="centered")
 
